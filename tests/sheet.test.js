@@ -11,15 +11,15 @@ const take = (n, patch) => Object.assign(newTake(n), patch);
 function sampleDay(){
   return { zabery: [
     z(5, 13, '', {}, [
-      take(1, { rezie: 'P+', kamera: 'P+', zvuk: 'P-', zvukNote: 'sjedeme wild' }),
+      take(1, { rezie: 'OK+', kamera: 'OK+', zvuk: 'OK-', zvukNote: 'sjedeme wild' }),
       take(2, { rezie: 'BEREME', kamera: 'BEREME', zvuk: 'PP', skriptNote: 'letadlo v záběru', properties: [{ key: 'Objektiv', value: '50mm' }] })]),
     z(7, 22, '', {}, [
       take(1, { rezie: 'BEREME', kamera: 'BEREME', zvuk: 'BEREME' }),
       take(null, { skriptNote: 'ilustrační záběry' })]),
-    z(2, 3, 'A', { status: 'cancelled' }, [take(1, { rezie: 'P', skriptNote: 'noviny' })]),
+    z(2, 3, 'A', { status: 'cancelled' }, [take(1, { rezie: 'OK', skriptNote: 'noviny' })]),
     z(2, 4, '', { status: 'cancelled' }, []),
-    z(10, 35, '', { status: 'done', time: 45 }, [take(1), take(2, { kamera: 'P-', kameraNote: 'trochu špatný světlo' })]),
-    z(10, 34, '', {}, [take(null, { rezie: 'PP', kamera: 'PP', zvuk: 'PP', skriptNote: 'prázdný jetí' }), take(1, { rezie: 'P+' })]),
+    z(10, 35, '', { status: 'done', time: 45 }, [take(1), take(2, { kamera: 'OK-', kameraNote: 'trochu špatný světlo' })]),
+    z(10, 34, '', {}, [take(null, { rezie: 'PP', kamera: 'PP', zvuk: 'PP', skriptNote: 'prázdný jetí' }), take(1, { rezie: 'OK+' })]),
     z(9, 1, '', {}, [])
   ] };
 }
@@ -28,7 +28,7 @@ test('the table: your columns, one row per take, properties last', () => {
   const t = dayTable(sampleDay());
   assert.deepEqual(COLUMNS, ['OB', 'ZA', 'TA', 'REŽIE', 'poznámky režie', 'KAMERA', 'poznámky kamera', 'ZVUK', 'poznámky zvuk', 'skript poznámky']);
   assert.deepEqual(t.header, [...COLUMNS, 'Objektiv']);
-  assert.deepEqual(t.rows[0], ['5', '13', '1', 'P+', '', 'P+', '', 'P-', 'sjedeme wild', '', '']);
+  assert.deepEqual(t.rows[0], ['5', '13', '1', 'OK+', '', 'OK+', '', 'OK-', 'sjedeme wild', '', '']);
   assert.deepEqual(t.rows[1], ['5', '13', '2', 'BEREME', '', 'BEREME', '', 'PP', '', 'letadlo v záběru', '50mm']);
   assert.deepEqual(t.rows[3].slice(0, 3), ['7', '22', ''], 'a note row has no take number');
   assert.equal(t.rows.length, 11);
@@ -37,7 +37,7 @@ test('the table: your columns, one row per take, properties last', () => {
 
 test('cancelled záběry are in the table, marked ZRUŠENO; done and time are not', () => {
   const t = dayTable(sampleDay());
-  assert.deepEqual(t.rows[4], ['2', '3A', '1', 'P', '', '', '', '', '', 'ZRUŠENO · noviny', '']);
+  assert.deepEqual(t.rows[4], ['2', '3A', '1', 'OK', '', '', '', '', '', 'ZRUŠENO · noviny', '']);
   assert.deepEqual(t.rows[5], ['2', '4', '', '', '', '', '', '', '', 'ZRUŠENO', '']);
   assert.deepEqual(t.cancelled, [false, false, false, false, true, true, false, false, false, false, false]);
   assert.deepEqual(t.zaber, [0, 0, 1, 1, 2, 3, 4, 4, 5, 5, 6]);
@@ -69,7 +69,7 @@ test('a sheet typed by hand: BER, loose rows, filler cells, letter suffix', () =
   assert.deepEqual([a.rezie, a.kamera, a.zvuk], ['BEREME', 'BEREME', 'BEREME']);
   assert.deepEqual([b.number, b.skriptNote], [null, 'ilustrační záběry']);
   assert.deepEqual([c.number, c.zvuk, c.zvukNote], [null, '', 'prázdný jetí zvuku']);
-  assert.equal(nd.zabery[1].takes[0].rezie, 'P+');
+  assert.equal(nd.zabery[1].takes[0].rezie, 'OK+');
   assert.deepEqual([nd.zabery[2].takes[0].number, nd.zabery[2].takes[0].rezie], [null, 'PP']);
 });
 

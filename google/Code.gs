@@ -21,7 +21,7 @@ var TEMPLATE = 'ŠABLONA';
 var LOCAL_TEMPLATE = '_šablona';
 var ACCESS = 'Telefony';
 var HEADER = ['OB', 'ZA', 'TA', 'REŽIE', 'poznámky režie', 'KAMERA', 'poznámky kamera', 'ZVUK', 'poznámky zvuk', 'skript poznámky'];
-var RATINGS = ['PP', 'P-', 'P', 'P+', 'BEREME'];
+var RATINGS = ['PP', 'OK-', 'OK', 'OK+', 'BEREME'];
 var RATING_COLS = [4, 6, 8];
 var DAY_KEY = 'klapkolist_nd';
 var CODE_PREFIX = 'KLAPKA1.';
@@ -124,7 +124,7 @@ function buildTemplate_(ss) {
   s.getRange(3, 1, 1, n).setBackground('#d9d9d9');
   s.getRange(2, 1, 2, 3).setHorizontalAlignment('center').setFontWeight('bold');
   var rule = SpreadsheetApp.newDataValidation().requireValueInList(RATINGS, true).setAllowInvalid(true).build();
-  var colours = { 'PP': ['#b10202', '#ffffff'], 'P-': ['#ffc8aa', '#753800'], 'P': ['#ffe5a0', '#473821'], 'P+': ['#d4edbc', '#11734b'], 'BEREME': ['#11734b', '#ffffff'] };
+  var colours = { 'PP': ['#b10202', '#ffffff'], 'OK-': ['#ffc8aa', '#753800'], 'OK': ['#ffe5a0', '#473821'], 'OK+': ['#d4edbc', '#11734b'], 'BEREME': ['#11734b', '#ffffff'] };
   var rules = [];
   RATING_COLS.forEach(function (c) {
     var r = s.getRange(2, c, 2, 1);

@@ -61,7 +61,7 @@ The look of every tab comes from the tab **ŠABLONA** in the settings sheet:
 Change colours, fonts, widths and the dropdowns there; new shooting-day tabs pick it up. To get the
 coloured dropdown "chips" from your own sheet, copy one white and one grey row from it into rows 2
 and 3 of ŠABLONA and clear their text. The dropdown values must be exactly
-`PP`, `P-`, `P`, `P+`, `BEREME`. If you use chips, remove the conditional formatting that the
+`PP`, `OK-`, `OK`, `OK+`, `BEREME`. If you use chips, remove the conditional formatting that the
 default template uses for colours (Format → Conditional formatting).
 
 Keep the ten columns in their order. Property columns (objektiv…) are added after them and look like

@@ -78,9 +78,18 @@ test('normalize: empty, broken or pre-version-2 data becomes a usable empty stor
   }
 });
 
+test('normalize: old P- / P / P+ ratings become OK- / OK / OK+', () => {
+  const d = normalize({ version: VERSION, savedAt: 1, projects: [{ id: 'p', name: 'x', nds: [{ id: 'n', zabery: [
+    { obraz: 1, zaber: 1, takes: [{ number: 1, rezie: 'P-', kamera: 'P', zvuk: 'P+' }, { number: 2, rezie: 'PP', kamera: 'BEREME', zvuk: 'OK' }] }
+  ] }] }] });
+  const [a, b] = d.projects[0].nds[0].zabery[0].takes;
+  assert.deepEqual([a.rezie, a.kamera, a.zvuk], ['OK-', 'OK', 'OK+']);
+  assert.deepEqual([b.rezie, b.kamera, b.zvuk], ['PP', 'BEREME', 'OK']);
+});
+
 test('normalize: repairs what is missing without touching what is there', () => {
   const d = normalize({ version: VERSION, savedAt: 5, projects: [{ id: 'p', name: 'P', nds: [{ id: 'n', zabery: [
-    { obraz: 2, zaber: 1, status: 'open', takes: [{ number: 1, rezie: 'P+', kamera: 'nonsense', rezieNote: 'x' }] },
+    { obraz: 2, zaber: 1, status: 'open', takes: [{ number: 1, rezie: 'OK+', kamera: 'nonsense', rezieNote: 'x' }] },
     { obraz: 3, zaber: 1, suffix: 'A', status: 'cancelled' }
   ] }] }], dictionary: { objektiv: null } });
   const [z1, z2] = d.projects[0].nds[0].zabery;
@@ -88,7 +97,7 @@ test('normalize: repairs what is missing without touching what is there', () => 
   assert.deepEqual([z1.suffix, z2.suffix, z2.status], ['', 'A', 'cancelled']);
   assert.deepEqual(z2.takes, []);
   const t = z1.takes[0];
-  assert.deepEqual([t.rezie, t.kamera, t.zvuk, t.rezieNote, t.skriptNote, t.properties], ['P+', '', '', 'x', '', []]);
+  assert.deepEqual([t.rezie, t.kamera, t.zvuk, t.rezieNote, t.skriptNote, t.properties], ['OK+', '', '', 'x', '', []]);
   assert.deepEqual(d.dictionary.objektiv, []);
   assert.equal(d.savedAt, 5);
 });

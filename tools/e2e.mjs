@@ -69,18 +69,18 @@ try{
   await tap('[aria-label="Přidat take 1 a ohodnotit: Režie"]');
   await shot('picker');
   ok(await page.locator('.picker').count() === 1, 'tapping R opens the five buttons');
-  await tap('[aria-label^="Režie: P+"]');
+  await tap('[aria-label^="Režie: OK+"]');
   ok((await text('.picker-who')) === 'K', 'after picking, the picker moves on to Kamera');
   await tap('[aria-label^="Kamera: BEREME"]');
   await tap('[aria-label^="Zvuk: PP"]');
   ok(await page.locator('.picker').count() === 0, 'picker closes after the last department');
-  ok((await page.locator('#list .take:not(.ghost) .chip').allInnerTexts()).join(' ') === 'P+ BER PP', 'chips show the ratings');
+  ok((await page.locator('#list .take:not(.ghost) .chip').allInnerTexts()).join(' ') === 'OK+ BER PP', 'chips show the ratings');
   ok(await page.locator('.cell.has-best').count() === 1, 'map marks the záběr with a BEREME');
   await tap('[aria-label^="Take 1, Režie: použitelný, lepší"]');
-  await tap('[aria-label^="Režie: P+"]');
+  await tap('[aria-label^="Režie: OK+"]');
   ok((await text('#list .take:not(.ghost) .chip')) === 'R', 'tapping the current rating clears it');
   await tap('[aria-label^="Take 1, Režie: nehodnoceno"]');
-  await tap('[aria-label^="Režie: P,"]');
+  await tap('[aria-label^="Režie: OK,"]');
   await shot('rated');
 
   // ----- notes: opening does not bring up the keyboard -----
@@ -191,7 +191,7 @@ try{
   await tap('text=Export / kopírovat');
   const tsv = (await page.inputValue('#export-ta')).split('\n').map(l => l.split('\t'));
   ok(tsv[0].join('|') === 'OB|ZA|TA|REŽIE|poznámky režie|KAMERA|poznámky kamera|ZVUK|poznámky zvuk|skript poznámky', 'export has your columns');
-  ok(tsv[2].join('|') === '5|13|1|P||BEREME||PP|sjedeme wild|letadlo v záběru', 'a take row');
+  ok(tsv[2].join('|') === '5|13|1|OK||BEREME||PP|sjedeme wild|letadlo v záběru', 'a take row');
   ok(tsv[4].join('|') === '5|13||||||||ilustrační záběry', 'a note row');
   await shot('export');
   await tap('[aria-label="Zpět"]');
@@ -234,7 +234,7 @@ try{
   scriptUp = false; await ctx.setOffline(true);
   await tap('.row-open'); await tap('.row-open');
   await tap('[aria-label="Přidat take 1 a ohodnotit: Zvuk"]');
-  await tap('[aria-label^="Zvuk: P-"]');
+  await tap('[aria-label^="Zvuk: OK-"]');
   ok(await page.locator('.sync-offline').count() === 1, 'offline: indicator says waiting');
   await shot('offline');
   const before = sent.length;

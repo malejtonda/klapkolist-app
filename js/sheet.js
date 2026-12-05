@@ -3,7 +3,7 @@
 // Google Sheets delivery both use it. Import reads the columns by their header names, so it takes
 // back its own export as well as a plain OBRAZ / ZÁBĚR list. With no header row, the columns are
 // taken in the export order.
-import { DEPTS, NOTES, BEST, ratingOf, zState, zNumber, parseZNumber } from './model.js';
+import { DEPTS, NOTES, BEST, ratingOf, upgradeRating, zState, zNumber, parseZNumber } from './model.js';
 import { fold } from './util.js';
 
 const CANCELLED = 'ZRUŠENO';
@@ -66,7 +66,7 @@ const EXPORT_MAP = columnMap(COLUMNS);
 
 function isHeader(cols){ return cols.some(c => /^(ob|za|obraz|zaber)$/.test(fold(c))); }
 function parseRating(text){
-  const v = text.toUpperCase().replace(/\s/g, '');
+  const v = upgradeRating(text.toUpperCase().replace(/\s/g, ''));
   if (/^BER/.test(v)) return BEST;
   return ratingOf(v) ? v : '';
 }
