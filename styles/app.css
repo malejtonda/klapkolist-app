@@ -287,7 +287,7 @@ body.kb-open .dock{display:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 
 
-/* ===== Ratings: PP / P- / P / P+ / BEREME ===== */
+/* ===== Ratings: PP / OK- / OK / OK+ / BEREME ===== */
 .chip.r-0,.pick.r-0.on{background:var(--r-0);color:var(--r-0-ink)}
 .chip.r-1,.pick.r-1.on{background:var(--r-1);color:var(--r-1-ink)}
 .chip.r-2,.pick.r-2.on{background:var(--r-2);color:var(--r-2-ink)}

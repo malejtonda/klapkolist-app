@@ -25,13 +25,16 @@ export const NOTES = [...DEPTS, { key: 'skript', note: 'skriptNote', letter: 'S'
 // What a department thinks of a take, worst to best. '' = not rated yet.
 export const RATINGS = [
   { code: 'PP',     short: 'PP',  name: 'nepoužitelný' },
-  { code: 'P-',     short: 'P-',  name: 'použitelný, ale nic moc' },
-  { code: 'P',      short: 'P',   name: 'použitelný' },
-  { code: 'P+',     short: 'P+',  name: 'použitelný, lepší' },
+  { code: 'OK-',    short: 'OK-', name: 'použitelný, ale nic moc' },
+  { code: 'OK',     short: 'OK',  name: 'použitelný' },
+  { code: 'OK+',    short: 'OK+', name: 'použitelný, lepší' },
   { code: 'BEREME', short: 'BER', name: 'bereme' }
 ];
 export const BEST = 'BEREME';
 export function ratingOf(code){ return RATINGS.find(r => r.code === code) || null; }
+// Ratings were once P- / P / P+: data and sheets from then still carry them.
+const OLD_RATINGS = { 'P-': 'OK-', 'P': 'OK', 'P+': 'OK+' };
+export function upgradeRating(code){ return OLD_RATINGS[code] || code; }
 
 export function newTake(number){
   const t = { id: uid(), number };
@@ -246,7 +249,7 @@ export function normalize(raw){
         if (typeof z.suffix !== 'string') z.suffix = '';
         arr(z, 'takes');
         z.takes.forEach(t => {
-          DEPTS.forEach(d => { if (!ratingOf(t[d.key])) t[d.key] = ''; });
+          DEPTS.forEach(d => { t[d.key] = upgradeRating(t[d.key]); if (!ratingOf(t[d.key])) t[d.key] = ''; });
           NOTES.forEach(n => { if (typeof t[n.note] !== 'string') t[n.note] = ''; });
           arr(t, 'properties');
         });

@@ -38,7 +38,7 @@ test('only days that changed are sent; a finished day goes once more and then ne
   jobs.forEach(j => { sent[j.nd.id] = j.mark; });
   assert.deepEqual(pendingDays(d, sent), []);
 
-  addTake(nd.zabery[0]).rezie = 'P';
+  addTake(nd.zabery[0]).rezie = 'OK';
   assert.deepEqual(pendingDays(d, sent).map(j => j.nd.id), ['n1']);
   sent.n1 = pendingDays(d, sent)[0].mark;
 
