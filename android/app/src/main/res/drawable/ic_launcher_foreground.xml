@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- icons/icon-512.png as a vector; the 512 px icon is the visible middle 72 of the 108 dp -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="768"
+    android:viewportHeight="768">
+    <group android:translateX="128" android:translateY="128">
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M187.3,175.8H223.9V355H187.3ZM326.3,175.8L210.1,322.7L189.4,291.8L280.8,175.8ZM254.4,240.3L331.4,355H285.9L232.1,269.2Z" />
+        <path
+            android:fillColor="#F92E1E"
+            android:pathData="M338,113h61v61h-61z" />
+    </group>
+</vector>

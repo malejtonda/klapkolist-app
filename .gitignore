@@ -1,0 +1,10 @@
+node_modules/
+www/
+.DS_Store
+# signing keys never go into the repository
+*.jks
+*.keystore
+*.p12
+*.p8
+*.mobileprovision
+keystore.properties

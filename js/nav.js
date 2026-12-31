@@ -7,6 +7,7 @@ export function navigate(screen, ...args){
   current = { screen, args };
   screen(...args);
 }
+export const canGoBack = () => stack.length > 0;
 export function goBack(){
   if (!stack.length) return;
   current = stack.pop();

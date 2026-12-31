@@ -1,7 +1,8 @@
 # Klapkolist
 
 Klapkolist for shooting days: záběry, takes and notes from režie, kamera and zvuk.
-A small web app that installs on the iPhone home screen and works without a signal.
+A small web app that installs on the iPhone home screen and works without a signal. The same code
+also builds as an app for the App Store and Google Play: [STORES.md](STORES.md).
 
 ## Put it on the iPhone
 
@@ -33,6 +34,7 @@ after that runs it.
 ## How the code is organised
 
 Plain HTML, CSS and JavaScript modules. No build step: the files in the repository are the app.
+(`android/`, `ios/` and `package.json`'s dependencies are only for the store versions.)
 
 | File | What it holds |
 | --- | --- |
@@ -48,6 +50,7 @@ Plain HTML, CSS and JavaScript modules. No build step: the files in the reposito
 | `js/dom.js`, `js/ui.js` | building the page: elements, icons, header, dialogs, menus |
 | `js/nav.js` | screens and the back button |
 | `js/keyboard.js` | keeping fields above the iPhone keyboard; its bar with quick notes, Další, Skrýt |
+| `js/native.js` | what the store versions do through the phone itself: share sheet, clipboard, back |
 | `js/swipe.js` | swipe a take left to delete it |
 | `js/screens/` | one file per screen; `day.js` + `take.js` are the shooting day |
 

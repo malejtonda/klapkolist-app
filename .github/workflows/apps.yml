@@ -1,0 +1,58 @@
+# Builds the Android and iOS apps (STORES.md) whenever something in them changes. Nothing is signed or
+# sent to a store. The results are at the bottom of the run's page: an .apk to try on an Android phone
+# and a screenshot from the iPhone simulator.
+name: Apps
+on:
+  workflow_dispatch:
+  push:
+    paths: ['js/**', 'styles/**', 'fonts/**', 'icons/**', 'index.html', 'sw.js', 'tools/www.mjs', 'android/**', 'ios/**',
+            'capacitor.config.json', 'package.json', 'package-lock.json', '.github/workflows/apps.yml']
+permissions:
+  contents: read
+concurrency:
+  group: apps-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npm test
+      - run: npm run native -- android
+      - run: JAVA_HOME=$JAVA_HOME_21_X64 ./gradlew assembleDebug bundleRelease
+        working-directory: android
+      - uses: actions/upload-artifact@v7
+        with:
+          name: klapkolist-android-test
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+
+  ios:
+    runs-on: xcode-27
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npm run native -- ios
+      - name: Build
+        run: >
+          xcodebuild build -project ios/App/App.xcodeproj -scheme App -configuration Release
+          -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO -quiet
+      - name: Open it in the simulator
+        run: |
+          id=$(xcrun simctl list devices available -j | jq -r '[.devices[][] | select(.name | startswith("iPhone"))][0].udid')
+          xcrun simctl bootstatus "$id" -b
+          xcrun simctl install "$id" build/Build/Products/Release-iphonesimulator/App.app
+          xcrun simctl launch "$id" io.github.malejtonda.klapkolist
+          sleep 20
+          xcrun simctl io "$id" screenshot klapkolist-ios.png
+      - uses: actions/upload-artifact@v7
+        with:
+          name: klapkolist-ios-screenshot
+          path: klapkolist-ios.png

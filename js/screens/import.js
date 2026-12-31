@@ -3,6 +3,7 @@ import { importRows } from '../model.js';
 import { parseImport } from '../sheet.js';
 import { data, findDay, save } from '../store.js';
 import { goBack } from '../nav.js';
+import { pasteText } from '../native.js';
 import { renderApp, header, scrollArea } from '../ui.js';
 
 // Paste the day's table from Google Sheets. Always opened on top of the day it fills, so both
@@ -23,7 +24,7 @@ export function screenImport(projectId, ndId){
 
   const pasteBtn = el('button', { className: 'btn btn-primary paste-btn', onClick: async () => {
     try{
-      const txt = await navigator.clipboard.readText();
+      const txt = await pasteText();
       if (!txt?.trim()){ showToast('Schránka je prázdná'); return; }
       ta.value = txt; updatePreview();
       const n = parseImport(txt).length;

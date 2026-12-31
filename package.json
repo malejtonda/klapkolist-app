@@ -4,6 +4,20 @@
   "type": "module",
   "scripts": {
     "test": "node --test",
-    "serve": "npx --yes http-server -c-1 ."
+    "serve": "npx --yes http-server -c-1 .",
+    "www": "node tools/www.mjs",
+    "native": "node tools/www.mjs && cap sync"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.1",
+    "@capacitor/app": "^9.0.3",
+    "@capacitor/clipboard": "^9.0.3",
+    "@capacitor/core": "^9.2.1",
+    "@capacitor/filesystem": "^9.0.0",
+    "@capacitor/ios": "^9.2.1",
+    "@capacitor/share": "^9.0.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.1"
   }
 }

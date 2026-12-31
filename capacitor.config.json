@@ -1,0 +1,13 @@
+{
+  "appId": "io.github.malejtonda.klapkolist",
+  "appName": "Klapkolist",
+  "webDir": "www",
+  "backgroundColor": "#171717",
+  "zoomEnabled": false,
+  "plugins": {
+    "SystemBars": {
+      "style": "DARK",
+      "initialViewportFitValueHint": "cover"
+    }
+  }
+}
