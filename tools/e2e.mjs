@@ -279,6 +279,37 @@ try{
   await page.waitForTimeout(400);
   ok(await page.locator('text=Film').count() > 0, 'restore from the Drive backup works');
   await shot('projects');
+
+  // ----- the link opened in a phone's browser: how to install -----
+  const IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) ';
+  const phone = async (name, userAgent, locale = 'cs-CZ') => {
+    const c = await browser.newContext({ viewport: { width: 375, height: 667 }, isMobile: true, hasTouch: true, serviceWorkers: 'block', userAgent, locale });
+    const p = await c.newPage();
+    p.on('pageerror', e => errors.push(name + ': ' + e));
+    await p.goto(url); await p.waitForSelector('.install');
+    if (out) await p.screenshot({ path: path.join(out, `install-${name}.png`), fullPage: true });
+    return p;
+  };
+  const ios = await phone('ios', IPHONE + 'Version/26.0 Mobile/15E148 Safari/604.1');
+  ok((await ios.innerText('.steps')).includes('Přidat na plochu'), 'iPhone: shows the steps');
+  ok(await ios.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'which fit a small phone');
+  await ios.click('.install-skip');
+  ok(await ios.locator('text=+ Nový projekt').count() === 1, 'and can be skipped');
+  const english = await phone('ios-en', IPHONE + 'Version/26.0 Mobile/15E148 Safari/604.1', 'en-US');
+  ok((await english.innerText('.steps')).includes('Add to Home Screen'), 'a phone in English: its own button names');
+  const insta = await phone('inapp', IPHONE + 'Mobile/15E148 Instagram 400.0.0');
+  ok((await insta.innerText('.install')).includes('Safari') && await insta.locator('text=Kopírovat odkaz').count() === 1, 'inside Instagram: how to get out to Safari');
+  const android = await phone('android', 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36');
+  const offer = outcome => android.evaluate(o => window.dispatchEvent(Object.assign(new Event('beforeinstallprompt', { cancelable: true }),
+    { prompt: async () => {}, userChoice: Promise.resolve({ outcome: o }) })), outcome);
+  ok(await android.locator('.steps li').count() === 4, 'Android: steps until Chrome offers to install');
+  await offer('dismissed');
+  ok(await android.locator('.steps').count() === 0, 'then just a button');
+  if (out) await android.screenshot({ path: path.join(out, 'install-android-button.png') });
+  await android.click('text=Nainstalovat'); await android.waitForSelector('.steps');
+  ok(true, 'changing your mind brings the steps back');
+  await offer('accepted'); await android.click('text=Nainstalovat'); await android.waitForSelector('text=Hotovo');
+  ok(await android.locator('.install-skip').count() === 0, 'installed: says to open it from the home screen');
 }catch(e){ console.log('FAIL (stopped) ' + e.message.split('\n').slice(0, 3).join(' ')); failed++; if (out) await page.screenshot({ path: path.join(out, 'zz-stopped.png') }); }
 
 ok(errors.length === 0, 'no page errors' + (errors.length ? ': ' + errors.join(' | ') : ''));

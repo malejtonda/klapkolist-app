@@ -366,3 +366,14 @@ a.btn{text-decoration:none}
 .note-text:active{background:var(--ctl)}
 .note-count{flex-shrink:0;font-size:var(--fs-micro);color:var(--ink-30)}
 .note-x{width:48px;height:auto}
+
+/* How to install the app, shown in a phone's browser */
+.install .display{font-size:32px;line-height:1;padding-top:28px}
+.install .hint{padding-top:12px}
+.steps{list-style:none;counter-reset:step}
+.steps li{counter-increment:step;position:relative;margin-bottom:6px;padding:14px 14px 14px 52px;background:var(--box);line-height:1.6}
+.steps li::before{content:counter(step);position:absolute;left:18px;top:11px;font-family:var(--display);font-weight:700;font-size:20px}
+.step-ico{vertical-align:-4px;margin:0 2px}
+.step-help{font-size:var(--fs-label);color:var(--ink-50);line-height:1.6}
+.install-link{margin-top:16px;font-size:var(--fs-label);overflow-wrap:anywhere;-webkit-user-select:text;user-select:text}
+.install-skip{margin-top:20px}
