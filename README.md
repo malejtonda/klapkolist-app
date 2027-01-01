@@ -1,18 +1,30 @@
 # Klapkolist
 
 Klapkolist for shooting days: záběry, takes and notes from režie, kamera and zvuk.
-A small web app that installs on the iPhone home screen and works without a signal.
+A small web app that installs on the home screen of an iPhone or Android phone and works without a signal.
 
-## Put it on the iPhone
+## Give it to someone
 
-1. **Host it over HTTPS.** The easiest way is GitHub Pages: in this repository go to
-   *Settings → Pages*, choose *Deploy from a branch*, branch `main`, folder `/ (root)`, and save.
-   After a minute the app is at `https://<your-user>.github.io/klapkolist-app/`.
-   (Pages on a private repository needs a paid GitHub plan; otherwise make the repository public.
-   There are no secrets in it, and your data never leaves the phone.)
-2. **Open that link in Safari** on the iPhone, tap *Share → Add to Home Screen*.
-3. **Open it once from the home screen while online.** It then saves itself on the phone and
-   opens and works with no signal from then on.
+Send them the link, nothing else is needed. It is free, and there is no account or store:
+
+> Klapkolist do telefonu: https://malejtonda.github.io/klapkolist-app/
+> Otevři odkaz v telefonu a udělej, co ti napíše.
+
+Opened in a phone's browser, the app first shows how to install it on that phone: the steps on an
+iPhone, an *Install* button (or the steps) on Android, and how to get to Safari or Chrome when the
+link was opened inside Instagram or Messenger. From the home screen it then works with no signal.
+
+To have their shooting days sent to your Google Drive, also send them a code
+([google/README.md](google/README.md), part 3): they paste it in *Nastavení → Připojit Google Drive*.
+
+## Hosting
+
+The app is served by GitHub Pages: *Settings → Pages → Deploy from a branch*, branch `main`, folder
+`/ (root)`. What is merged into `main` is online a minute later. (Pages on a private repository needs a
+paid GitHub plan. There are no secrets in this one, and the data never leaves the phone.)
+If the address changes, change it in `index.html` too (`og:image`).
+
+## Where the data is
 
 **Your data lives on the phone**, inside the app, saved in two places at once, with automatic
 snapshots you can go back to (*Nastavení → Starší verze*). The home-screen app and a Safari tab do
@@ -48,6 +60,7 @@ Plain HTML, CSS and JavaScript modules. No build step: the files in the reposito
 | `js/dom.js`, `js/ui.js` | building the page: elements, icons, header, dialogs, menus |
 | `js/nav.js` | screens and the back button |
 | `js/keyboard.js` | keeping fields above the iPhone keyboard; its bar with quick notes, Další, Skrýt |
+| `js/install.js` | whether the app is installed, and what installs it on this phone |
 | `js/swipe.js` | swipe a take left to delete it |
 | `js/screens/` | one file per screen; `day.js` + `take.js` are the shooting day |
 
