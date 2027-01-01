@@ -24,6 +24,8 @@ The app is served by GitHub Pages: *Settings → Pages → Deploy from a branch*
 paid GitHub plan. There are no secrets in this one, and the data never leaves the phone.)
 If the address changes, change it in `index.html` too (`og:image`).
 
+## Where the data is
+
 **Your data lives on the phone**, inside the app, saved in two places at once, with automatic
 snapshots you can go back to (*Nastavení → Starší verze*). The home-screen app and a Safari tab do
 not share data, and Safari deletes a tab's data after about a week without use, so always use the
