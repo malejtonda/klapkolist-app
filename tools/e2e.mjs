@@ -279,56 +279,6 @@ try{
   await page.waitForTimeout(400);
   ok(await page.locator('text=Film').count() > 0, 'restore from the Drive backup works');
   await shot('projects');
-
-  // ----- the App Store / Google Play version, with the phone's side replaced by a stand-in -----
-  const native = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
-  const app = await native.newPage();
-  app.on('pageerror', e => errors.push('native: ' + e));
-  await app.addInitScript(() => {
-    const calls = window.calls = [];
-    const plugin = (name, replies) => Object.fromEntries(Object.entries(replies).map(([method, reply]) =>
-      [method, async o => { calls.push([name + '.' + method, o]); return reply(o); }]));
-    window.Capacitor = { isNativePlatform: () => true, Plugins: {
-      Clipboard: plugin('Clipboard', { write: () => {}, read: () => ({ type: 'text/plain', value: 'OB\tZA\n5\t13\n7\t21' }) }),
-      Filesystem: plugin('Filesystem', { writeFile: o => ({ uri: 'file:///cache/' + o.path }) }),
-      Share: plugin('Share', { share: () => { if (window.shareError) throw new Error(window.shareError); } }),
-      App: { ...plugin('App', { minimizeApp: () => {} }), addListener: (event, fn) => { if (event === 'backButton') window.back = fn; } }
-    } };
-  });
-  const called = name => app.evaluate(n => window.calls.filter(c => c[0] === n).map(c => c[1] ?? null), name);
-  const back = () => app.evaluate(() => window.back());
-  const press = sel => app.locator(sel).first().click();
-  await app.goto(url);
-  await press('text=+ Nový projekt');
-  await back();
-  ok(await app.locator('.dialog').count() === 0 && !(await called('App.minimizeApp')).length, 'native: back closes a dialog');
-  await press('text=+ Nový projekt');
-  await app.fill('.dialog input', 'Film'); await app.keyboard.press('Enter');
-  await press('text=+ Natáčecí den');
-  await press('.paste-btn');
-  await app.waitForFunction(() => document.getElementById('import-ta').value);
-  await press('text=Pokračovat');
-  ok(await app.locator('.zblock').count() === 2, 'native: pastes from the phone\'s clipboard');
-  await press('[aria-label="Možnosti dne"]'); await press('text=Export / kopírovat');
-  await press('text=Kopírovat');
-  ok((await called('Clipboard.write'))[0]?.string.startsWith('OB\tZA'), 'native: copies to it');
-  await press('text=Uložit .tsv');
-  await app.waitForFunction(() => window.calls.some(c => c[0] === 'Share.share'));
-  ok((await called('Share.share'))[0].files[0] === 'file:///cache/Film_ND1.tsv' && (await called('Filesystem.writeFile'))[0].data.startsWith('OB\tZA'), 'native: a file goes to the share sheet');
-  await app.evaluate(() => { window.shareError = 'Share canceled'; });
-  await press('text=Uložit .tsv'); await app.waitForTimeout(200);
-  ok((await called('Clipboard.write')).length === 1, 'native: closing the share sheet is not a failure');
-  await app.evaluate(() => { window.shareError = 'boom'; });
-  await press('text=Uložit .tsv'); await app.waitForTimeout(200);
-  ok((await called('Clipboard.write')).length === 2, 'native: a real failure falls back to the clipboard');
-  await back();
-  ok(await app.locator('.zblock').count() === 2, 'native: back goes one screen back');
-  await back(); await back();
-  ok(await app.locator('text=+ Nový projekt').count() === 1 && !(await called('App.minimizeApp')).length, 'native: down to the first screen');
-  await back();
-  ok((await called('App.minimizeApp')).length === 1, 'native: and then leaves the app');
-  ok(await app.evaluate(async () => !(await navigator.serviceWorker.getRegistrations()).length), 'native: no service worker to hide updates');
-  await native.close();
 }catch(e){ console.log('FAIL (stopped) ' + e.message.split('\n').slice(0, 3).join(' ')); failed++; if (out) await page.screenshot({ path: path.join(out, 'zz-stopped.png') }); }
 
 ok(errors.length === 0, 'no page errors' + (errors.length ? ': ' + errors.join(' | ') : ''));

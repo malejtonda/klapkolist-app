@@ -33,7 +33,6 @@ const FILES = [
   './js/sync.js',
   './js/swipe.js',
   './js/files.js',
-  './js/native.js',
   './js/screens/projects.js',
   './js/screens/days.js',
   './js/screens/import.js',

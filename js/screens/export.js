@@ -6,7 +6,6 @@ import { sheetUrl } from '../sync.js';
 import { goBack } from '../nav.js';
 import { renderApp, header, scrollArea } from '../ui.js';
 import { saveFile } from '../files.js';
-import { copyText } from '../native.js';
 
 // The day as a table to paste into Google Sheets (and to import back).
 export function screenExport(projectId, ndId){
@@ -20,7 +19,7 @@ export function screenExport(projectId, ndId){
   const ta = el('textarea', { className: 'mono', id: 'export-ta', readonly: true, 'aria-label': 'Export ve formátu TSV' });
   ta.value = tsv;
   const copy = async () => {
-    try{ await copyText(tsv); showToast('Zkopírováno do schránky'); }
+    try{ await navigator.clipboard.writeText(tsv); showToast('Zkopírováno do schránky'); }
     catch{ ta.focus(); ta.select(); showToast('Text je označený — zkopírujte ho ručně'); }
   };
   const content = scrollArea(null);

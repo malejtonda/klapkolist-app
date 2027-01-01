@@ -87,12 +87,6 @@ export function openMenu(anchor, items){
 // ===== dialogs =====
 function removeOverlay(o){ if (!o) return; blurIfInside(o); o.remove(); syncKbBar(); }
 function closeDialog(){ removeOverlay(document.querySelector('.dialog-overlay')); }
-// Closes the ⋯ menu or dialog that is open. Returns whether there was one.
-export function closeOverlay(){
-  const open = document.querySelector('.menu-overlay') || document.querySelector('.dialog-overlay');
-  removeOverlay(open);
-  return !!open;
-}
 // actions: [{ label, cls?, action?() }]; an action returning false keeps the dialog open.
 export function showDialog(title, content, actions){
   closeDialog();
